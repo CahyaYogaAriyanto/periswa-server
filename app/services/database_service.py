@@ -62,7 +62,7 @@ class DatabaseService:
     
     def get_student_by_id(self, student_id: int):
         """Get student info by ID"""
-        response = self.client.table("students").select("*").eq("id", student_id).execute()
+        response = self.client.table("student").select("*").eq("student_id", student_id).execute()
         
         if response.data:
             return response.data[0]
